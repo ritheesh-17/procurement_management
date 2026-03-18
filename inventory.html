@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - LuxeProcure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <ion-icon name="restaurant"></ion-icon>
+                </div>
+                <div class="brand-text">
+                    <h1>LuxeProcure</h1>
+                    <span>Hotel Management</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <p class="nav-label">MAIN MENU</p>
+                <a href="overview.html" class="nav-item">
+                    <ion-icon name="grid-outline"></ion-icon>
+                    <span>Overview</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <ion-icon name="cart-outline"></ion-icon>
+                    <span>Procurement</span>
+                </a>
+                <a href="inventory.html" class="nav-item active">
+                    <ion-icon name="list-outline"></ion-icon>
+                    <span>Inventory</span>
+                </a>
+                <a href="vendors.html" class="nav-item">
+                    <ion-icon name="people-outline"></ion-icon>
+                    <span>Vendors</span>
+                </a>
+                <a href="invoices.html" class="nav-item">
+                    <ion-icon name="receipt-outline"></ion-icon>
+                    <span>Invoices</span>
+                </a>
+
+                <p class="nav-label">SETTINGS</p>
+                <a href="preferences.html" class="nav-item">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    <span>Preferences</span>
+                </a>
+                <a href="support.html" class="nav-item">
+                    <ion-icon name="help-circle-outline"></ion-icon>
+                    <span>Support</span>
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Dharani&background=4f46e5&color=fff&rounded=true"
+                    alt="User Avatar">
+                <div class="user-info">
+                    <h4>Dharani</h4>
+                    <p>Procurement Manager</p>
+                </div>
+                <button class="logout-btn">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-wrap">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search inventory items..." id="searchInput">
+                </div>
+                <div class="header-tools">
+                    <div class="date-display-wrapper" id="calendarToggleBtn">
+                        <div class="date-display">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                            <span id="currentDate">Tue, Oct 24, 2023</span>
+                        </div>
+                        <ion-icon name="chevron-down-outline"
+                            style="font-size: 14px; color: var(--text-tertiary);"></ion-icon>
+
+                        <!-- Mock Calendar Dropdown -->
+                        <div class="calendar-dropdown" id="calendarDropdown">
+                            <div class="calendar-header">
+                                <button><ion-icon name="chevron-back-outline"></ion-icon></button>
+                                <span>February 2026</span>
+                                <button><ion-icon name="chevron-forward-outline"></ion-icon></button>
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="calendar-day-header">Su</div>
+                                <div class="calendar-day-header">Mo</div>
+                                <div class="calendar-day-header">Tu</div>
+                                <div class="calendar-day-header">We</div>
+                                <div class="calendar-day-header">Th</div>
+                                <div class="calendar-day-header">Fr</div>
+                                <div class="calendar-day-header">Sa</div>
+
+                                <div class="calendar-day">1</div>
+                                <div class="calendar-day">2</div>
+                                <div class="calendar-day">3</div>
+                                <div class="calendar-day">4</div>
+                                <div class="calendar-day">5</div>
+                                <div class="calendar-day">6</div>
+                                <div class="calendar-day">7</div>
+
+                                <div class="calendar-day">8</div>
+                                <div class="calendar-day">9</div>
+                                <div class="calendar-day active">10</div>
+                                <div class="calendar-day">11</div>
+                                <div class="calendar-day">12</div>
+                                <div class="calendar-day">13</div>
+                                <div class="calendar-day">14</div>
+
+                                <div class="calendar-day">15</div>
+                                <div class="calendar-day">16</div>
+                                <div class="calendar-day">17</div>
+                                <div class="calendar-day">18</div>
+                                <div class="calendar-day">19</div>
+                                <div class="calendar-day">20</div>
+                                <div class="calendar-day">21</div>
+
+                                <div class="calendar-day">22</div>
+                                <div class="calendar-day">23</div>
+                                <div class="calendar-day">24</div>
+                                <div class="calendar-day">25</div>
+                                <div class="calendar-day">26</div>
+                                <div class="calendar-day">27</div>
+                                <div class="calendar-day">28</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="icon-btn position-relative">
+                        <ion-icon name="notifications-outline"></ion-icon>
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-inner">
+                <div class="page-heading" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2>Inventory Management</h2>
+                        <p>Track your current stock levels and storage details.</p>
+                    </div>
+                    <button class="btn-primary" id="addItemBtn" style="padding: 10px 20px; font-size: 14px;">
+                        <ion-icon name="add-outline"></ion-icon> Add New Item
+                    </button>
+                </div>
+
+                <div class="recent-requests-section">
+                    <div class="section-header">
+                        <h3>Stock Levels</h3>
+                        <div class="filters">
+                            <button class="filter-btn active" data-filter="all">All Storage</button>
+                            <button class="filter-btn" data-filter="fridge">Walk-in Fridge</button>
+                            <button class="filter-btn" data-filter="pantry">Dry Pantry</button>
+                            <button class="filter-btn" data-filter="freezer">Freezer</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Storage Area</th>
+                                    <th>Current Qty</th>
+                                    <th>Min. Level</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <tr data-category="pantry">
+                                    <td><strong>Jasmine Rice (25kg)</strong></td>
+                                    <td>Pantry</td>
+                                    <td>Dry Pantry A</td>
+                                    <td>12 bags</td>
+                                    <td>5 bags</td>
+                                    <td><span class="status-pill completed">Sufficient</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn toggle-dropdown" title="Actions"><ion-icon
+                                                    name="ellipsis-vertical-outline"></ion-icon></button>
+                                            <div class="action-dropdown">
+                                                <button class="dropdown-item edit-item"><ion-icon name="pencil-outline" style="margin-right: 8px; font-size: 16px; vertical-align: text-bottom;"></ion-icon> Edit Item</button>
+                                                <button class="dropdown-item status-mark" data-status="Sufficient">Mark
+                                                    as Sufficient</button>
+                                                <button class="dropdown-item status-mark" data-status="Low Stock">Mark
+                                                    as Low Stock</button>
+                                                <button class="dropdown-item status-mark"
+                                                    data-status="Out of Stock">Mark as Out of Stock</button>
+                                                <button class="dropdown-item delete-item"
+                                                    style="color: var(--danger);">Delete</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="pantry">
+                                    <td><strong>Extra Virgin Olive Oil</strong></td>
+                                    <td>Pantry</td>
+                                    <td>Dry Pantry B</td>
+                                    <td>8 lit</td>
+                                    <td>2 lit</td>
+                                    <td><span class="status-pill completed">Sufficient</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn toggle-dropdown" title="Actions"><ion-icon
+                                                    name="ellipsis-vertical-outline"></ion-icon></button>
+                                            <div class="action-dropdown">
+                                                <button class="dropdown-item edit-item"><ion-icon name="pencil-outline" style="margin-right: 8px; font-size: 16px; vertical-align: text-bottom;"></ion-icon> Edit Item</button>
+                                                <button class="dropdown-item status-mark" data-status="Sufficient">Mark
+                                                    as Sufficient</button>
+                                                <button class="dropdown-item status-mark" data-status="Low Stock">Mark
+                                                    as Low Stock</button>
+                                                <button class="dropdown-item status-mark"
+                                                    data-status="Out of Stock">Mark as Out of Stock</button>
+                                                <button class="dropdown-item delete-item"
+                                                    style="color: var(--danger);">Delete</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="fridge">
+                                    <td><strong>Organic Spinach</strong></td>
+                                    <td>Produce</td>
+                                    <td>Walk-in Fridge 1</td>
+                                    <td>4 bags</td>
+                                    <td>10 bags</td>
+                                    <td><span class="status-pill pending">Low Stock</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn toggle-dropdown" title="Actions"><ion-icon
+                                                    name="ellipsis-vertical-outline"></ion-icon></button>
+                                            <div class="action-dropdown">
+                                                <button class="dropdown-item edit-item"><ion-icon name="pencil-outline" style="margin-right: 8px; font-size: 16px; vertical-align: text-bottom;"></ion-icon> Edit Item</button>
+                                                <button class="dropdown-item status-mark" data-status="Sufficient">Mark
+                                                    as Sufficient</button>
+                                                <button class="dropdown-item status-mark" data-status="Low Stock">Mark
+                                                    as Low Stock</button>
+                                                <button class="dropdown-item status-mark"
+                                                    data-status="Out of Stock">Mark as Out of Stock</button>
+                                                <button class="dropdown-item delete-item"
+                                                    style="color: var(--danger);">Delete</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="fridge">
+                                    <td><strong>Vine Ripe Tomatoes</strong></td>
+                                    <td>Produce</td>
+                                    <td>Walk-in Fridge 2</td>
+                                    <td>15 kgs</td>
+                                    <td>10 kgs</td>
+                                    <td><span class="status-pill completed">Sufficient</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn toggle-dropdown" title="Actions"><ion-icon
+                                                    name="ellipsis-vertical-outline"></ion-icon></button>
+                                            <div class="action-dropdown">
+                                                <button class="dropdown-item edit-item"><ion-icon name="pencil-outline" style="margin-right: 8px; font-size: 16px; vertical-align: text-bottom;"></ion-icon> Edit Item</button>
+                                                <button class="dropdown-item status-mark" data-status="Sufficient">Mark
+                                                    as Sufficient</button>
+                                                <button class="dropdown-item status-mark" data-status="Low Stock">Mark
+                                                    as Low Stock</button>
+                                                <button class="dropdown-item status-mark"
+                                                    data-status="Out of Stock">Mark as Out of Stock</button>
+                                                <button class="dropdown-item delete-item"
+                                                    style="color: var(--danger);">Delete</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="freezer">
+                                    <td><strong>Prime Beef Tenderloin</strong></td>
+                                    <td>Meat</td>
+                                    <td>Freezer 1</td>
+                                    <td>0 kgs</td>
+                                    <td>20 kgs</td>
+                                    <td><span class="status-pill alerts"
+                                            style="background: var(--danger-bg); color: var(--danger);">Out of
+                                            Stock</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn toggle-dropdown" title="Actions"><ion-icon
+                                                    name="ellipsis-vertical-outline"></ion-icon></button>
+                                            <div class="action-dropdown">
+                                                <button class="dropdown-item edit-item"><ion-icon name="pencil-outline" style="margin-right: 8px; font-size: 16px; vertical-align: text-bottom;"></ion-icon> Edit Item</button>
+                                                <button class="dropdown-item status-mark" data-status="Sufficient">Mark
+                                                    as Sufficient</button>
+                                                <button class="dropdown-item status-mark" data-status="Low Stock">Mark
+                                                    as Low Stock</button>
+                                                <button class="dropdown-item status-mark"
+                                                    data-status="Out of Stock">Mark as Out of Stock</button>
+                                                <button class="dropdown-item delete-item"
+                                                    style="color: var(--danger);">Delete</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="freezer">
+                                    <td><strong>Atlantic Salmon Filets</strong></td>
+                                    <td>Meat</td>
+                                    <td>Freezer 2</td>
+                                    <td>25 kgs</td>
+                                    <td>15 kgs</td>
+                                    <td><span class="status-pill completed">Sufficient</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn toggle-dropdown" title="Actions"><ion-icon
+                                                    name="ellipsis-vertical-outline"></ion-icon></button>
+                                            <div class="action-dropdown">
+                                                <button class="dropdown-item edit-item"><ion-icon name="pencil-outline" style="margin-right: 8px; font-size: 16px; vertical-align: text-bottom;"></ion-icon> Edit Item</button>
+                                                <button class="dropdown-item status-mark" data-status="Sufficient">Mark
+                                                    as Sufficient</button>
+                                                <button class="dropdown-item status-mark" data-status="Low Stock">Mark
+                                                    as Low Stock</button>
+                                                <button class="dropdown-item status-mark"
+                                                    data-status="Out of Stock">Mark as Out of Stock</button>
+                                                <button class="dropdown-item delete-item"
+                                                    style="color: var(--danger);">Delete</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal-overlay" id="addItemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Inventory Item</h3>
+                <button class="close-modal-btn" id="closeItemModal">
+                    <ion-icon name="close-outline"></ion-icon>
+                </button>
+            </div>
+            <form id="addItemForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="itemName">Item Name</label>
+                        <input type="text" id="itemName" class="form-control" required
+                            placeholder="e.g. Organic Carrots">
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCategory">Category</label>
+                        <select id="itemCategory" class="form-control" required>
+                            <option value="pantry">Pantry</option>
+                            <option value="produce">Produce</option>
+                            <option value="meat">Meat</option>
+                            <option value="dairy">Dairy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemStorage">Storage Area</label>
+                        <select id="itemStorage" class="form-control" required>
+                            <option value="fridge">Walk-in Fridge</option>
+                            <option value="pantry">Dry Pantry</option>
+                            <option value="freezer">Freezer</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 16px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="itemQty">Current Qty</label>
+                            <input type="text" id="itemQty" class="form-control" required placeholder="e.g. 10 kgs">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="itemMinLvl">Min. Level</label>
+                            <input type="text" id="itemMinLvl" class="form-control" required placeholder="e.g. 5 kgs">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemStatus">Status</label>
+                        <select id="itemStatus" class="form-control" required>
+                            <option value="Sufficient">Sufficient</option>
+                            <option value="Low Stock">Low Stock</option>
+                            <option value="Out of Stock">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelItemBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Item Modal -->
+    <div class="modal-overlay" id="editItemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Inventory Item</h3>
+                <button class="close-modal-btn" id="closeEditItemModal">
+                    <ion-icon name="close-outline"></ion-icon>
+                </button>
+            </div>
+            <form id="editItemForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="editItemName">Item Name</label>
+                        <input type="text" id="editItemName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemCategory">Category</label>
+                        <select id="editItemCategory" class="form-control" required>
+                            <option value="pantry">Pantry</option>
+                            <option value="produce">Produce</option>
+                            <option value="meat">Meat</option>
+                            <option value="dairy">Dairy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemStorage">Storage Area</label>
+                        <input type="text" id="editItemStorage" class="form-control" required>
+                    </div>
+                    <div style="display: flex; gap: 16px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="editItemQty">Current Qty</label>
+                            <input type="text" id="editItemQty" class="form-control" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="editItemMinLvl">Min. Level</label>
+                            <input type="text" id="editItemMinLvl" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemStatus">Status</label>
+                        <select id="editItemStatus" class="form-control" required>
+                            <option value="Sufficient">Sufficient</option>
+                            <option value="Low Stock">Low Stock</option>
+                            <option value="Out of Stock">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelEditItemBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const rows = document.querySelectorAll('#inventoryTableBody tr');
+            const searchInput = document.getElementById('searchInput');
+
+            function filterInventory() {
+                const term = searchInput ? searchInput.value.toLowerCase() : '';
+                const activeFilter = document.querySelector('.filter-btn.active')?.getAttribute('data-filter') || 'all';
+
+                rows.forEach(row => {
+                    const itemName = row.querySelector('td:first-child').textContent.toLowerCase();
+                    const itemCategory = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                    const rowFilterGroup = row.getAttribute('data-category');
+
+                    const matchesSearch = itemName.includes(term) || itemCategory.includes(term);
+                    const matchesTab = activeFilter === 'all' || rowFilterGroup === activeFilter;
+
+                    if (matchesSearch && matchesTab) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', filterInventory);
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Update active class
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    filterInventory();
+                });
+            });
+
+            // Setup Calendar Dropdown
+            const calendarToggleBtn = document.getElementById('calendarToggleBtn');
+            const calendarDropdown = document.getElementById('calendarDropdown');
+
+            if (calendarToggleBtn && calendarDropdown) {
+                calendarToggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    calendarDropdown.classList.toggle('show');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!calendarToggleBtn.contains(e.target)) {
+                        calendarDropdown.classList.remove('show');
+                    }
+                });
+
+                calendarDropdown.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                });
+            }
+
+            // Modal Logic
+            const addItemBtn = document.getElementById('addItemBtn');
+            const addItemModal = document.getElementById('addItemModal');
+            const closeItemModal = document.getElementById('closeItemModal');
+            const cancelItemBtn = document.getElementById('cancelItemBtn');
+            const addItemForm = document.getElementById('addItemForm');
+            const inventoryTableBody = document.getElementById('inventoryTableBody');
+
+            const openModal = () => addItemModal.classList.add('show');
+            const closeModal = () => {
+                addItemModal.classList.remove('show');
+                addItemForm.reset();
+            };
+
+            addItemBtn.addEventListener('click', openModal);
+            closeItemModal.addEventListener('click', closeModal);
+            cancelItemBtn.addEventListener('click', closeModal);
+
+            // Close modal when clicking outside
+            addItemModal.addEventListener('click', (e) => {
+                if (e.target === addItemModal) {
+                    closeModal();
+                }
+            });
+
+            // Edit Modal Logic
+            const editItemModal = document.getElementById('editItemModal');
+            const closeEditItemModal = document.getElementById('closeEditItemModal');
+            const cancelEditItemBtn = document.getElementById('cancelEditItemBtn');
+            const editItemForm = document.getElementById('editItemForm');
+            let currentEditingRow = null;
+
+            const closeEditModal = () => {
+                editItemModal.classList.remove('show');
+                editItemForm.reset();
+                currentEditingRow = null;
+            };
+
+            closeEditItemModal.addEventListener('click', closeEditModal);
+            cancelEditItemBtn.addEventListener('click', closeEditModal);
+
+            editItemModal.addEventListener('click', (e) => {
+                if (e.target === editItemModal) {
+                    closeEditModal();
+                }
+            });
+
+            editItemForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                if (currentEditingRow) {
+                    const name = document.getElementById('editItemName').value;
+                    
+                    const categorySelect = document.getElementById('editItemCategory');
+                    const categoryText = categorySelect.options[categorySelect.selectedIndex].text;
+                    const filterGroup = categorySelect.value;
+                    
+                    const storageArea = document.getElementById('editItemStorage').value;
+                    const qty = document.getElementById('editItemQty').value;
+                    const minLvl = document.getElementById('editItemMinLvl').value;
+                    const status = document.getElementById('editItemStatus').value;
+
+                    let statusClass = 'completed'; // Sufficient
+                    let statusStyle = '';
+                    if (status === 'Low Stock') {
+                        statusClass = 'pending';
+                    } else if (status === 'Out of Stock') {
+                        statusClass = 'alerts';
+                        statusStyle = 'style="background: var(--danger-bg); color: var(--danger);"';
+                    }
+
+                    // Update Row
+                    currentEditingRow.setAttribute('data-category', filterGroup);
+                    currentEditingRow.querySelector('td:nth-child(1) strong').textContent = name;
+                    currentEditingRow.querySelector('td:nth-child(2)').textContent = categoryText;
+                    currentEditingRow.querySelector('td:nth-child(3)').textContent = storageArea;
+                    currentEditingRow.querySelector('td:nth-child(4)').textContent = qty;
+                    currentEditingRow.querySelector('td:nth-child(5)').textContent = minLvl;
+                    
+                    const statusPillContainer = currentEditingRow.querySelector('td:nth-child(6)');
+                    statusPillContainer.innerHTML = `<span class="status-pill ${statusClass}" ${statusStyle}>${status}</span>`;
+
+                    // Handle filter re-evaluation
+                    filterInventory();
+                    
+                    closeEditModal();
+                    alert('Item updated successfully!');
+                }
+            });
+
+            addItemForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('itemName').value;
+                const categorySelect = document.getElementById('itemCategory');
+                const categoryText = categorySelect.options[categorySelect.selectedIndex].text;
+                const storageSelect = document.getElementById('itemStorage');
+                const storageArea = storageSelect.options[storageSelect.selectedIndex].text;
+                const filterGroup = storageSelect.value;
+                const qty = document.getElementById('itemQty').value;
+                const minLvl = document.getElementById('itemMinLvl').value;
+                const status = document.getElementById('itemStatus').value;
+
+                let statusClass = 'completed'; // Sufficient
+                let statusStyle = '';
+                if (status === 'Low Stock') {
+                    statusClass = 'pending';
+                } else if (status === 'Out of Stock') {
+                    statusClass = 'alerts';
+                    statusStyle = 'style="background: var(--danger-bg); color: var(--danger);"';
+                }
+
+                const tr = document.createElement('tr');
+                tr.setAttribute('data-category', filterGroup);
+                tr.innerHTML = `
+                    <td><strong>${name}</strong></td>
+                    <td>${categoryText}</td>
+                    <td>${storageArea}</td>
+                    <td>${qty}</td>
+                    <td>${minLvl}</td>
+                    <td><span class="status-pill ${statusClass}" ${statusStyle}>${status}</span></td>
+                    <td>
+                        <div class="action-dropdown-container">
+                            <button class="action-btn toggle-dropdown" title="Actions"><ion-icon name="ellipsis-vertical-outline"></ion-icon></button>
+                            <div class="action-dropdown">
+                                <button class="dropdown-item edit-item"><ion-icon name="pencil-outline" style="margin-right: 8px; font-size: 16px; vertical-align: text-bottom;"></ion-icon> Edit Item</button>
+                                <button class="dropdown-item status-mark" data-status="Sufficient">Mark as Sufficient</button>
+                                <button class="dropdown-item status-mark" data-status="Low Stock">Mark as Low Stock</button>
+                                <button class="dropdown-item status-mark" data-status="Out of Stock">Mark as Out of Stock</button>
+                                <button class="dropdown-item delete-item" style="color: var(--danger);">Delete</button>
+                            </div>
+                        </div>
+                    </td>
+                `;
+
+                // Add to table and show
+                inventoryTableBody.prepend(tr);
+
+                // Keep filter sync
+                const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                if (activeFilter !== 'all' && activeFilter !== filterGroup) {
+                    tr.style.display = 'none';
+                }
+
+                closeModal();
+            });
+
+            // Action Dropdown Logic
+            inventoryTableBody.addEventListener('click', (e) => {
+                // Toggle Dropdown
+                const toggleBtn = e.target.closest('.toggle-dropdown');
+                if (toggleBtn) {
+                    e.stopPropagation();
+                    // Close all other dropdowns
+                    document.querySelectorAll('.action-dropdown').forEach(d => {
+                        if (d !== toggleBtn.nextElementSibling) d.classList.remove('show');
+                    });
+                    const dropdown = toggleBtn.nextElementSibling;
+                    if (dropdown && dropdown.classList.contains('action-dropdown')) {
+                        dropdown.classList.toggle('show');
+                    }
+                    return;
+                }
+
+                // Edit Item
+                const editBtn = e.target.closest('.edit-item');
+                if (editBtn) {
+                    currentEditingRow = editBtn.closest('tr');
+                    
+                    // Extract data from row and populate form
+                    const nameParts = currentEditingRow.querySelector('td:nth-child(1) strong').textContent;
+                    document.getElementById('editItemName').value = nameParts;
+
+                    const categoryFilter = currentEditingRow.getAttribute('data-category');
+                    document.getElementById('editItemCategory').value = categoryFilter;
+
+                    const rowStorageArea = currentEditingRow.querySelector('td:nth-child(3)').textContent;
+                    document.getElementById('editItemStorage').value = rowStorageArea;
+
+                    const rowQty = currentEditingRow.querySelector('td:nth-child(4)').textContent;
+                    document.getElementById('editItemQty').value = rowQty;
+
+                    const rowMinLvl = currentEditingRow.querySelector('td:nth-child(5)').textContent;
+                    document.getElementById('editItemMinLvl').value = rowMinLvl;
+
+                    const rowStatus = currentEditingRow.querySelector('td:nth-child(6) span').textContent;
+                    document.getElementById('editItemStatus').value = rowStatus;
+
+                    editItemModal.classList.add('show');
+                    
+                    // Close dropdown
+                    editBtn.closest('.action-dropdown').classList.remove('show');
+                    return;
+                }
+
+                // Status Mark
+                const statusBtn = e.target.closest('.status-mark');
+                if (statusBtn) {
+                    const row = statusBtn.closest('tr');
+                    const newStatus = statusBtn.getAttribute('data-status');
+
+                    let statusClass = 'completed'; // Sufficient
+                    let statusStyle = '';
+                    if (newStatus === 'Low Stock') {
+                        statusClass = 'pending';
+                    } else if (newStatus === 'Out of Stock') {
+                        statusClass = 'alerts';
+                        statusStyle = 'style="background: var(--danger-bg); color: var(--danger);"';
+                    }
+
+                    const statusPillContainer = row.querySelector('td:nth-child(6)');
+                    statusPillContainer.innerHTML = `<span class="status-pill ${statusClass}" ${statusStyle}>${newStatus}</span>`;
+
+                    statusBtn.closest('.action-dropdown').classList.remove('show');
+                    return;
+                }
+
+                // Delete Item
+                const deleteBtn = e.target.closest('.delete-item');
+                if (deleteBtn) {
+                    if (confirm('Are you sure you want to delete this item?')) {
+                        deleteBtn.closest('tr').remove();
+                    }
+                }
+            });
+
+            // Close dropdowns on outside click
+            document.addEventListener('click', () => {
+                document.querySelectorAll('.action-dropdown').forEach(d => d.classList.remove('show'));
+            });
+        });
+    </script>
+</body>
+
+</html>

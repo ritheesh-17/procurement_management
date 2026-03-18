@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeProcure - Hotel Grocery Procurement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <ion-icon name="restaurant"></ion-icon>
+                </div>
+                <div class="brand-text">
+                    <h1>LuxeProcure</h1>
+                    <span>Hotel Management</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <p class="nav-label">MAIN MENU</p>
+                <a href="overview.html" class="nav-item">
+                    <ion-icon name="grid-outline"></ion-icon>
+                    <span>Overview</span>
+                </a>
+                <a href="index.html" class="nav-item active">
+                    <ion-icon name="cart-outline"></ion-icon>
+                    <span>Procurement</span>
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <ion-icon name="list-outline"></ion-icon>
+                    <span>Inventory</span>
+                </a>
+                <a href="vendors.html" class="nav-item">
+                    <ion-icon name="people-outline"></ion-icon>
+                    <span>Vendors</span>
+                </a>
+                <a href="invoices.html" class="nav-item">
+                    <ion-icon name="receipt-outline"></ion-icon>
+                    <span>Invoices</span>
+                </a>
+
+                <p class="nav-label">SETTINGS</p>
+                <a href="preferences.html" class="nav-item">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    <span>Preferences</span>
+                </a>
+                <a href="support.html" class="nav-item">
+                    <ion-icon name="help-circle-outline"></ion-icon>
+                    <span>Support</span>
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Dharani&background=4f46e5&color=fff&rounded=true"
+                    alt="User Avatar">
+                <div class="user-info">
+                    <h4>Dharani</h4>
+                    <p>Procurement Manager</p>
+                </div>
+                <button class="logout-btn">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <button class="menu-toggle" id="mobileMenuToggle">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </button>
+                <div class="search-wrap">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search ingredients, orders, or vendors..." id="searchInput">
+                </div>
+                <div class="header-tools">
+                    <div class="date-display-wrapper" id="calendarToggleBtn">
+                        <div class="date-display">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                            <span id="currentDate">Tue, Oct 24, 2023</span>
+                        </div>
+                        <ion-icon name="chevron-down-outline"
+                            style="font-size: 14px; color: var(--text-tertiary);"></ion-icon>
+
+                        <!-- Dynamic Calendar Dropdown -->
+                        <div class="calendar-dropdown" id="calendarDropdown">
+                            <div class="calendar-header">
+                                <button id="calendarPrevBtn"><ion-icon name="chevron-back-outline"></ion-icon></button>
+                                <span id="calendarMonthYear"></span>
+                                <button id="calendarNextBtn"><ion-icon name="chevron-forward-outline"></ion-icon></button>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid">
+                                <!-- Calendar Grid Injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <button class="icon-btn position-relative">
+                        <ion-icon name="notifications-outline"></ion-icon>
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-inner">
+                <div class="page-heading">
+                    <h2>Daily Grocery Procurement</h2>
+                    <p>Select required ingredients for today's kitchen operations.</p>
+                </div>
+
+                <!-- KPI Stats -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon pending">
+                            <ion-icon name="time-outline"></ion-icon>
+                        </div>
+                        <div class="kpi-info">
+                            <p>Pending Deliveries</p>
+                            <h3>8</h3>
+                            <span class="badge warning">Needs Attention</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon spend">
+                            <ion-icon name="wallet-outline"></ion-icon>
+                        </div>
+                        <div class="kpi-info">
+                            <p>Today's Expenditure</p>
+                            <h3>₹89,600</h3>
+                            <span class="badge success">-12% vs last week</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon alerts">
+                            <ion-icon name="alert-circle-outline"></ion-icon>
+                        </div>
+                        <div class="kpi-info">
+                            <p>Low Stock Items</p>
+                            <h3>14</h3>
+                            <span class="badge danger">Action Required</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="procurement-layout">
+                    <!-- Catalog Section -->
+                    <div class="catalog-section">
+                        <div class="section-header">
+                            <h3>Product Catalog</h3>
+                            <div class="filters" id="categoryFilters">
+                                <button class="filter-btn active" data-filter="all">All Items</button>
+                                <button class="filter-btn" data-filter="produce">Produce</button>
+                                <button class="filter-btn" data-filter="meat">Meat & Seafood</button>
+                                <button class="filter-btn" data-filter="dairy">Dairy</button>
+                                <button class="filter-btn" data-filter="pantry">Pantry</button>
+                            </div>
+                        </div>
+                        <div class="product-grid" id="productGrid">
+                            <!-- Products injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Sidebar -->
+                    <div class="order-sidebar">
+                        <div class="order-card">
+                            <div class="order-header">
+                                <h3>Current Requisition</h3>
+                                <button id="clearOrderBtn" class="clear-btn">Clear All</button>
+                            </div>
+                            <div class="order-items-container" id="orderItemsContainer">
+                                <!-- Order items injected by JS -->
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <ion-icon name="basket-outline"></ion-icon>
+                                    </div>
+                                    <p>No items added yet</p>
+                                    <span>Select products from the catalog to build your daily request.</span>
+                                </div>
+                            </div>
+                            <div class="order-summary-details">
+                                <div class="summary-line">
+                                    <span>Subtotal</span>
+                                    <span id="subtotalValue">₹0.00</span>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Delivery Fee (Est.)</span>
+                                    <span id="deliveryValue">₹0.00</span>
+                                </div>
+                                <div class="summary-line total">
+                                    <span>Total Value</span>
+                                    <span id="totalValue">₹0.00</span>
+                                </div>
+                                <button class="btn-primary full-width" id="submitRequisitionBtn" disabled>
+                                    Submit Requisition <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-requests-section">
+                    <div class="section-header">
+                        <h3>Recent Requisitions</h3>
+                        <a href="#" class="view-all-link">View History</a>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Req ID</th>
+                                    <th>Date Submited</th>
+                                    <th>Primary Vendor</th>
+                                    <th>Items</th>
+                                    <th>Total Cost</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>REQ-8492</strong></td>
+                                    <td>Today, 06:15 AM</td>
+                                    <td>Fresh Farm Organics</td>
+                                    <td>24</td>
+                                    <td>₹67,640.00</td>
+                                    <td><span class="status-pill delivering">Delivering</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn req-action-toggle"><ion-icon name="ellipsis-horizontal"></ion-icon></button>
+                                            <div class="action-dropdown" style="right: 50%; top: 100%; min-width: 130px;">
+                                                <button class="dropdown-item" data-status="pending">Pending</button>
+                                                <button class="dropdown-item" data-status="delivering">Delivering</button>
+                                                <button class="dropdown-item" data-status="completed">Completed</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>REQ-8491</strong></td>
+                                    <td>Yesterday, 08:30 PM</td>
+                                    <td>Oceanic Catch Co.</td>
+                                    <td>8</td>
+                                    <td>₹32,800.00</td>
+                                    <td><span class="status-pill pending">Pending Approval</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn req-action-toggle"><ion-icon name="ellipsis-horizontal"></ion-icon></button>
+                                            <div class="action-dropdown" style="right: 50%; top: 100%; min-width: 130px;">
+                                                <button class="dropdown-item" data-status="pending">Pending</button>
+                                                <button class="dropdown-item" data-status="delivering">Delivering</button>
+                                                <button class="dropdown-item" data-status="completed">Completed</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>REQ-8490</strong></td>
+                                    <td>Yesterday, 05:00 AM</td>
+                                    <td>Sysco Wholesale</td>
+                                    <td>42</td>
+                                    <td>₹1,72,060.00</td>
+                                    <td><span class="status-pill completed">Completed</span></td>
+                                    <td>
+                                        <div class="action-dropdown-container">
+                                            <button class="action-btn req-action-toggle"><ion-icon name="ellipsis-horizontal"></ion-icon></button>
+                                            <div class="action-dropdown" style="right: 50%; top: 100%; min-width: 130px;">
+                                                <button class="dropdown-item" data-status="pending">Pending</button>
+                                                <button class="dropdown-item" data-status="delivering">Delivering</button>
+                                                <button class="dropdown-item" data-status="completed">Completed</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastNotification">
+        <div class="toast-icon">
+            <ion-icon name="checkmark-circle"></ion-icon>
+        </div>
+        <div class="toast-content">
+            <h4>Requisition Submitted!</h4>
+            <p>Your order has been sent to the vendors for processing.</p>
+        </div>
+        <button class="toast-close" id="toastCloseBtn">
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview - LuxeProcure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <ion-icon name="restaurant"></ion-icon>
+                </div>
+                <div class="brand-text">
+                    <h1>LuxeProcure</h1>
+                    <span>Hotel Management</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <p class="nav-label">MAIN MENU</p>
+                <a href="overview.html" class="nav-item active">
+                    <ion-icon name="grid-outline"></ion-icon>
+                    <span>Overview</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <ion-icon name="cart-outline"></ion-icon>
+                    <span>Procurement</span>
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <ion-icon name="list-outline"></ion-icon>
+                    <span>Inventory</span>
+                </a>
+                <a href="vendors.html" class="nav-item">
+                    <ion-icon name="people-outline"></ion-icon>
+                    <span>Vendors</span>
+                </a>
+                <a href="invoices.html" class="nav-item">
+                    <ion-icon name="receipt-outline"></ion-icon>
+                    <span>Invoices</span>
+                </a>
+                
+                <p class="nav-label">SETTINGS</p>
+                <a href="preferences.html" class="nav-item">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    <span>Preferences</span>
+                </a>
+                <a href="support.html" class="nav-item">
+                    <ion-icon name="help-circle-outline"></ion-icon>
+                    <span>Support</span>
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Dharani&background=4f46e5&color=fff&rounded=true" alt="User Avatar">
+                <div class="user-info">
+                    <h4>Dharani</h4>
+                    <p>Procurement Manager</p>
+                </div>
+                <button class="logout-btn">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-wrap">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search insights..." id="searchInput">
+                </div>
+                <div class="header-tools">
+                    <div class="date-display-wrapper" id="calendarToggleBtn">
+                        <div class="date-display">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                            <span id="currentDate">Tue, Oct 24, 2023</span>
+                        </div>
+                        <ion-icon name="chevron-down-outline" style="font-size: 14px; color: var(--text-tertiary);"></ion-icon>
+                        
+                        <!-- Mock Calendar Dropdown -->
+                        <div class="calendar-dropdown" id="calendarDropdown">
+                            <div class="calendar-header">
+                                <button><ion-icon name="chevron-back-outline"></ion-icon></button>
+                                <span>February 2026</span>
+                                <button><ion-icon name="chevron-forward-outline"></ion-icon></button>
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="calendar-day-header">Su</div>
+                                <div class="calendar-day-header">Mo</div>
+                                <div class="calendar-day-header">Tu</div>
+                                <div class="calendar-day-header">We</div>
+                                <div class="calendar-day-header">Th</div>
+                                <div class="calendar-day-header">Fr</div>
+                                <div class="calendar-day-header">Sa</div>
+                                
+                                <div class="calendar-day">1</div>
+                                <div class="calendar-day">2</div>
+                                <div class="calendar-day">3</div>
+                                <div class="calendar-day">4</div>
+                                <div class="calendar-day">5</div>
+                                <div class="calendar-day">6</div>
+                                <div class="calendar-day">7</div>
+                                
+                                <div class="calendar-day">8</div>
+                                <div class="calendar-day">9</div>
+                                <div class="calendar-day active">10</div>
+                                <div class="calendar-day">11</div>
+                                <div class="calendar-day">12</div>
+                                <div class="calendar-day">13</div>
+                                <div class="calendar-day">14</div>
+                                
+                                <div class="calendar-day">15</div>
+                                <div class="calendar-day">16</div>
+                                <div class="calendar-day">17</div>
+                                <div class="calendar-day">18</div>
+                                <div class="calendar-day">19</div>
+                                <div class="calendar-day">20</div>
+                                <div class="calendar-day">21</div>
+                                
+                                <div class="calendar-day">22</div>
+                                <div class="calendar-day">23</div>
+                                <div class="calendar-day">24</div>
+                                <div class="calendar-day">25</div>
+                                <div class="calendar-day">26</div>
+                                <div class="calendar-day">27</div>
+                                <div class="calendar-day">28</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="icon-btn position-relative">
+                        <ion-icon name="notifications-outline"></ion-icon>
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-inner">
+                <div class="page-heading">
+                    <h2>Dashboard Overview</h2>
+                    <p>Welcome back! Here's a quick summary of your property's operations.</p>
+                </div>
+
+                <!-- KPI Stats -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon spend">
+                            <ion-icon name="trending-up-outline"></ion-icon>
+                        </div>
+                        <div class="kpi-info">
+                            <p>Monthly Budget Used</p>
+                            <h3>68%</h3>
+                            <span class="badge success">On Track</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon alerts">
+                            <ion-icon name="cube-outline"></ion-icon>
+                        </div>
+                        <div class="kpi-info">
+                            <p>Total Inventory Value</p>
+                            <h3>₹34,00,000</h3>
+                            <span class="badge warning">+5% this week</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon pending">
+                            <ion-icon name="people-circle-outline"></ion-icon>
+                        </div>
+                        <div class="kpi-info">
+                            <p>Active Vendors</p>
+                            <h3>12</h3>
+                            <span class="badge info">All responsive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background-color: var(--bg-card); border-radius: var(--radius-md); padding: 40px; box-shadow: var(--shadow-card); border: 1px solid var(--border-light); text-align: center; color: var(--text-tertiary); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 350px;">
+                    <ion-icon name="stats-chart-outline" style="font-size: 64px; margin-bottom: 20px; color: var(--border);"></ion-icon>
+                    <h3 style="color: var(--text-primary); margin-bottom: 8px;">Analytics & Insights Module</h3>
+                    <p>Custom charts displaying procurement trends and category spend will render here.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+
+        // Setup Calendar Dropdown
+        const calendarToggleBtn = document.getElementById('calendarToggleBtn');
+        const calendarDropdown = document.getElementById('calendarDropdown');
+        
+        if (calendarToggleBtn && calendarDropdown) {
+            calendarToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                calendarDropdown.classList.toggle('show');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!calendarToggleBtn.contains(e.target)) {
+                    calendarDropdown.classList.remove('show');
+                }
+            });
+            
+            calendarDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+    </script>
+</body>
+</html>

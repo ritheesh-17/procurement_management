@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferences - LuxeProcure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .settings-card { background: var(--bg-card); border-radius: var(--radius-md); padding: 32px; box-shadow: var(--shadow-card); border: 1px solid var(--border-light); margin-bottom: 24px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--text-secondary); }
+        .form-control { width: 100%; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-main); font-size: 14px; color: var(--text-primary); transition: var(--transition); outline: none; }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); background: var(--bg-card); }
+        .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border); transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(20px); }
+        .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-light); }
+        .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <ion-icon name="restaurant"></ion-icon>
+                </div>
+                <div class="brand-text">
+                    <h1>LuxeProcure</h1>
+                    <span>Hotel Management</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <p class="nav-label">MAIN MENU</p>
+                <a href="overview.html" class="nav-item">
+                    <ion-icon name="grid-outline"></ion-icon>
+                    <span>Overview</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <ion-icon name="cart-outline"></ion-icon>
+                    <span>Procurement</span>
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <ion-icon name="list-outline"></ion-icon>
+                    <span>Inventory</span>
+                </a>
+                <a href="vendors.html" class="nav-item">
+                    <ion-icon name="people-outline"></ion-icon>
+                    <span>Vendors</span>
+                </a>
+                <a href="invoices.html" class="nav-item">
+                    <ion-icon name="receipt-outline"></ion-icon>
+                    <span>Invoices</span>
+                </a>
+                
+                <p class="nav-label">SETTINGS</p>
+                <a href="preferences.html" class="nav-item active">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    <span>Preferences</span>
+                </a>
+                <a href="support.html" class="nav-item">
+                    <ion-icon name="help-circle-outline"></ion-icon>
+                    <span>Support</span>
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Chef+Ramsay&background=4f46e5&color=fff&rounded=true" alt="User Avatar">
+                <div class="user-info">
+                    <h4>Dharani</h4>
+                    <p>Procurement Manager</p>
+                </div>
+                <button class="logout-btn">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-wrap">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search preferences..." id="searchInput">
+                </div>
+                <div class="header-tools">
+                    <div class="date-display-wrapper" id="calendarToggleBtn">
+                        <div class="date-display">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                            <span id="currentDate">Tue, Oct 24, 2023</span>
+                        </div>
+                        <ion-icon name="chevron-down-outline" style="font-size: 14px; color: var(--text-tertiary);"></ion-icon>
+                        
+                        <!-- Mock Calendar Dropdown -->
+                        <div class="calendar-dropdown" id="calendarDropdown">
+                            <div class="calendar-header">
+                                <button><ion-icon name="chevron-back-outline"></ion-icon></button>
+                                <span>February 2026</span>
+                                <button><ion-icon name="chevron-forward-outline"></ion-icon></button>
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="calendar-day-header">Su</div>
+                                <div class="calendar-day-header">Mo</div>
+                                <div class="calendar-day-header">Tu</div>
+                                <div class="calendar-day-header">We</div>
+                                <div class="calendar-day-header">Th</div>
+                                <div class="calendar-day-header">Fr</div>
+                                <div class="calendar-day-header">Sa</div>
+                                
+                                <div class="calendar-day">1</div>
+                                <div class="calendar-day">2</div>
+                                <div class="calendar-day">3</div>
+                                <div class="calendar-day">4</div>
+                                <div class="calendar-day">5</div>
+                                <div class="calendar-day">6</div>
+                                <div class="calendar-day">7</div>
+                                
+                                <div class="calendar-day">8</div>
+                                <div class="calendar-day">9</div>
+                                <div class="calendar-day active">10</div>
+                                <div class="calendar-day">11</div>
+                                <div class="calendar-day">12</div>
+                                <div class="calendar-day">13</div>
+                                <div class="calendar-day">14</div>
+                                
+                                <div class="calendar-day">15</div>
+                                <div class="calendar-day">16</div>
+                                <div class="calendar-day">17</div>
+                                <div class="calendar-day">18</div>
+                                <div class="calendar-day">19</div>
+                                <div class="calendar-day">20</div>
+                                <div class="calendar-day">21</div>
+                                
+                                <div class="calendar-day">22</div>
+                                <div class="calendar-day">23</div>
+                                <div class="calendar-day">24</div>
+                                <div class="calendar-day">25</div>
+                                <div class="calendar-day">26</div>
+                                <div class="calendar-day">27</div>
+                                <div class="calendar-day">28</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-inner">
+                <div class="page-heading">
+                    <h2>Account Preferences</h2>
+                    <p>Manage your personal settings, notifications, and application behaviors.</p>
+                </div>
+
+                <div style="max-width: 800px;">
+                    <div class="settings-card">
+                        <h3 style="margin-bottom: 24px;">Profile Information</h3>
+                        <div style="display: flex; gap: 24px;">
+                            <img src="https://ui-avatars.com/api/?name=Dharani&background=4f46e5&color=fff&rounded=true&size=100" alt="Avatar" style="border-radius: var(--radius-full); width: 80px; height: 80px;">
+                            <div style="flex: 1;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" class="form-control" value="Dharani">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Role / Title</label>
+                                        <input type="text" class="form-control" value="Procurement Manager">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" class="form-control" value="procurement_manager@hotel.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="text" class="form-control" value="9876543217">
+                                    </div>
+                                </div>
+                                <button id="saveProfileBtn" class="btn-primary" style="margin-top: 10px;">Save Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3 style="margin-bottom: 16px;">Notifications</h3>
+                        <div class="setting-row">
+                            <div>
+                                <h4 style="font-size: 15px; font-weight: 500;">Email Alerts for New Invoices</h4>
+                                <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Receive an email when a vendor submits a new invoice.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <h4 style="font-size: 15px; font-weight: 500;">Low Stock Warnings</h4>
+                                <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Push notifications when inventory hits minimum threshold.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <h4 style="font-size: 15px; font-weight: 500;">Weekly Summary Reports</h4>
+                                <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Automated expenditure reports sent every Monday.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script>
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+
+        document.getElementById('saveProfileBtn').addEventListener('click', () => {
+            alert('Your profile has been saved successfully!');
+        });
+
+        // Setup Calendar Dropdown
+        const calendarToggleBtn = document.getElementById('calendarToggleBtn');
+        const calendarDropdown = document.getElementById('calendarDropdown');
+        
+        if (calendarToggleBtn && calendarDropdown) {
+            calendarToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                calendarDropdown.classList.toggle('show');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!calendarToggleBtn.contains(e.target)) {
+                    calendarDropdown.classList.remove('show');
+                }
+            });
+            
+            calendarDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+    </script>
+</body>
+</html>

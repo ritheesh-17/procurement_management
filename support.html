@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - LuxeProcure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .support-grid { display: grid; grid-template-columns: 1fr 350px; gap: 24px; }
+        .faq-card { background: var(--bg-card); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-card); border: 1px solid var(--border-light); margin-bottom: 16px; transition: var(--transition); cursor: pointer; }
+        .faq-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .faq-question { font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: center; color: var(--text-primary); }
+        .form-control { width: 100%; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-main); font-size: 14px; color: var(--text-primary); transition: var(--transition); outline: none; margin-bottom: 16px; }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+        .faq-answer { font-size: 14px; color: var(--text-secondary); line-height: 1.6; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-top: 0; }
+        .faq-card.active .faq-answer { max-height: 200px; margin-top: 12px; }
+        .faq-card.active ion-icon[name="chevron-down-outline"] { transform: rotate(180deg); transition: transform 0.3s ease; }
+        ion-icon[name="chevron-down-outline"] { transition: transform 0.3s ease; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <ion-icon name="restaurant"></ion-icon>
+                </div>
+                <div class="brand-text">
+                    <h1>LuxeProcure</h1>
+                    <span>Hotel Management</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <p class="nav-label">MAIN MENU</p>
+                <a href="overview.html" class="nav-item">
+                    <ion-icon name="grid-outline"></ion-icon>
+                    <span>Overview</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <ion-icon name="cart-outline"></ion-icon>
+                    <span>Procurement</span>
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <ion-icon name="list-outline"></ion-icon>
+                    <span>Inventory</span>
+                </a>
+                <a href="vendors.html" class="nav-item">
+                    <ion-icon name="people-outline"></ion-icon>
+                    <span>Vendors</span>
+                </a>
+                <a href="invoices.html" class="nav-item">
+                    <ion-icon name="receipt-outline"></ion-icon>
+                    <span>Invoices</span>
+                </a>
+                
+                <p class="nav-label">SETTINGS</p>
+                <a href="preferences.html" class="nav-item">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    <span>Preferences</span>
+                </a>
+                <a href="support.html" class="nav-item active">
+                    <ion-icon name="help-circle-outline"></ion-icon>
+                    <span>Support</span>
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Dharani&background=4f46e5&color=fff&rounded=true" alt="User Avatar">
+                <div class="user-info">
+                    <h4>Dharani</h4>
+                    <p>Procurement Manager</p>
+                </div>
+                <button class="logout-btn">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-wrap">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search knowledge base..." id="searchInput">
+                </div>
+                <div class="header-tools">
+                    <div class="date-display-wrapper" id="calendarToggleBtn">
+                        <div class="date-display">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                            <span id="currentDate">Tue, Oct 24, 2023</span>
+                        </div>
+                        <ion-icon name="chevron-down-outline" style="font-size: 14px; color: var(--text-tertiary);"></ion-icon>
+                        
+                        <!-- Mock Calendar Dropdown -->
+                        <div class="calendar-dropdown" id="calendarDropdown">
+                            <div class="calendar-header">
+                                <button><ion-icon name="chevron-back-outline"></ion-icon></button>
+                                <span>February 2026</span>
+                                <button><ion-icon name="chevron-forward-outline"></ion-icon></button>
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="calendar-day-header">Su</div>
+                                <div class="calendar-day-header">Mo</div>
+                                <div class="calendar-day-header">Tu</div>
+                                <div class="calendar-day-header">We</div>
+                                <div class="calendar-day-header">Th</div>
+                                <div class="calendar-day-header">Fr</div>
+                                <div class="calendar-day-header">Sa</div>
+                                
+                                <div class="calendar-day">1</div>
+                                <div class="calendar-day">2</div>
+                                <div class="calendar-day">3</div>
+                                <div class="calendar-day">4</div>
+                                <div class="calendar-day">5</div>
+                                <div class="calendar-day">6</div>
+                                <div class="calendar-day">7</div>
+                                
+                                <div class="calendar-day">8</div>
+                                <div class="calendar-day">9</div>
+                                <div class="calendar-day active">10</div>
+                                <div class="calendar-day">11</div>
+                                <div class="calendar-day">12</div>
+                                <div class="calendar-day">13</div>
+                                <div class="calendar-day">14</div>
+                                
+                                <div class="calendar-day">15</div>
+                                <div class="calendar-day">16</div>
+                                <div class="calendar-day">17</div>
+                                <div class="calendar-day">18</div>
+                                <div class="calendar-day">19</div>
+                                <div class="calendar-day">20</div>
+                                <div class="calendar-day">21</div>
+                                
+                                <div class="calendar-day">22</div>
+                                <div class="calendar-day">23</div>
+                                <div class="calendar-day">24</div>
+                                <div class="calendar-day">25</div>
+                                <div class="calendar-day">26</div>
+                                <div class="calendar-day">27</div>
+                                <div class="calendar-day">28</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-inner">
+                <div class="page-heading">
+                    <h2>Help & Support</h2>
+                    <p>Find answers to common questions or reach out to our technical team.</p>
+                </div>
+
+                <div class="support-grid">
+                    <div>
+                        <h3 style="margin-bottom: 20px;">Frequently Asked Questions</h3>
+                        <div class="faq-card">
+                            <div class="faq-question">
+                                How do I add a new vendor to the platform?
+                                <ion-icon name="chevron-down-outline" style="color: var(--text-tertiary)"></ion-icon>
+                            </div>
+                            <div class="faq-answer">
+                                To add a new vendor, navigate to the <a href="vendors.html" style="color: var(--primary); text-decoration: none;">Vendors</a> page from the main menu. Click the "Add Vendor" button in the top right corner. Fill out the vendor's details in the modal form that appears, and click "Save Vendor".
+                            </div>
+                        </div>
+                        <div class="faq-card">
+                            <div class="faq-question">
+                                What is the cutoff time for next-day delivery?
+                                <ion-icon name="chevron-down-outline" style="color: var(--text-tertiary)"></ion-icon>
+                            </div>
+                            <div class="faq-answer">
+                                Cutoff times vary by vendor. Typically, orders placed before 4:00 PM local time are eligible for next-day delivery. Please view the specific vendor's profile page for their exact delivery policies and cutoff schedules.
+                            </div>
+                        </div>
+                        <div class="faq-card">
+                            <div class="faq-question">
+                                How can I export my monthly invoice reports?
+                                <ion-icon name="chevron-down-outline" style="color: var(--text-tertiary)"></ion-icon>
+                            </div>
+                            <div class="faq-answer">
+                                Go to the <a href="invoices.html" style="color: var(--primary); text-decoration: none;">Invoices</a> page. You can download individual invoices by clicking the download icon next to each entry, or you can opt-in to automatic "Weekly Summary Reports" in your <a href="preferences.html" style="color: var(--primary); text-decoration: none;">Preferences</a> settings.
+                            </div>
+                        </div>
+                        <div class="faq-card">
+                            <div class="faq-question">
+                                Can I set up recurring automatic orders?
+                                <ion-icon name="chevron-down-outline" style="color: var(--text-tertiary)"></ion-icon>
+                            </div>
+                            <div class="faq-answer">
+                                Currently, all requisitions must be submitted manually for approval. We are working on a recurring order feature for essential staples in our upcoming Q4 platform update.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="background: var(--bg-card); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-card); border: 1px solid var(--border-light);">
+                            <h3 style="margin-bottom: 8px;">Contact Us</h3>
+                            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Need further assistance? Send us a message.</p>
+                            
+                            <form onsubmit="event.preventDefault(); alert('Message sent!');">
+                                <input type="text" class="form-control" placeholder="Subject" required>
+                                <select class="form-control" style="appearance: none;">
+                                    <option>Technical Issue</option>
+                                    <option>Billing Question</option>
+                                    <option>Feature Request</option>
+                                    <option>Other</option>
+                                </select>
+                                <textarea class="form-control" placeholder="Describe your issue..." required></textarea>
+                                <button type="submit" class="btn-primary" style="width: 100%;">
+                                    <ion-icon name="paper-plane-outline"></ion-icon> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+
+        // FAQ Accordion Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqCards = document.querySelectorAll('.faq-card');
+            
+            faqCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Close all other open cards (optional, remove if you want multiple open at once)
+                    faqCards.forEach(c => {
+                        if (c !== card) c.classList.remove('active');
+                    });
+                    
+                    // Toggle the clicked card
+                    card.classList.toggle('active');
+                });
+            });
+
+            // Setup Calendar Dropdown
+            const calendarToggleBtn = document.getElementById('calendarToggleBtn');
+            const calendarDropdown = document.getElementById('calendarDropdown');
+            
+            if (calendarToggleBtn && calendarDropdown) {
+                calendarToggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    calendarDropdown.classList.toggle('show');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!calendarToggleBtn.contains(e.target)) {
+                        calendarDropdown.classList.remove('show');
+                    }
+                });
+                
+                calendarDropdown.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
